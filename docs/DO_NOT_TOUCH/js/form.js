@@ -283,9 +283,10 @@ document.getElementById("addAudio").addEventListener('click', function(){
 // ONE listener on the whole audio section: it catches clicks from the
 // buttons that exist now AND the ones created later
 document.getElementById('audio_section').addEventListener('click', function(event){
-    if (event.target.classList.contains('removeAudio')) {
-        event.target.closest('.row').remove();
-        refreshSoundDropdowns();   // the removed name must disappear from the event dropdowns
+    var btn = event.target.closest('.removeAudio');
+    if (btn) {
+        btn.closest('.row').remove();
+        refreshSoundDropdowns();// the removed name must disappear from the event dropdowns
     }
 });
 
